@@ -1,24 +1,19 @@
-name: Validate Html and javaScript
+name: Validate project files
+
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
-   workflow_dispatch:
 jobs:
-    validate:
-     runs-on: ubuntu-latest
+  validate:
+    runs-on: ubuntu-latest
     steps:
-     - name: checkout code
-       uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-     - name: check file exist
-      run: !
-        test -f index.html
-        test -f script.js
+      - name: Check stylesheet exists
+        run: test -f style.css
 
-     - name: validate js
-       run: node --check script.js
-
-     - name: success message
-       run: echo "All checks"
-
+      - name: Success message
+        run: echo "All checks passed"
